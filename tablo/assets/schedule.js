@@ -87,7 +87,7 @@
 
     if (t && r.winterPrint && tyumenActive(cfg) && (date.getMonth() === 11 || date.getMonth() === 0)) {
       t = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 7, 0, 0, 0);
-      out.note = 'декабрь–январь: 07:00 (печатный вариант)';
+      out.note = 'декабрь–январь — 07:00, как в мечетях Тюмени';
     }
     if (t && r.hideInRamadan !== false && ramadan) {
       out.hidden = true;
