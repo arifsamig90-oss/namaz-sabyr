@@ -12,7 +12,7 @@
   var KEY = 'namazTablo.config.v1';
 
   var DEFAULTS = {
-    version: 2,
+    version: 3,
     mosque: {
       name: 'Мечеть «Сабыр»',
       subtitle: '',
@@ -85,7 +85,7 @@
       nmins: 90,
       fixed: '07:00',
       hideInRamadan: true,
-      winterPrint: false,
+      winterPrint: true,
       fajrByRead: true,
       iqamaAfter: 10
     },
@@ -266,6 +266,9 @@
       cfg.reading.fajrByRead = bool(raw.reading.fajrByRead, cfg.reading.fajrByRead);
       cfg.reading.iqamaAfter = Math.min(60, Math.max(1, num(raw.reading.iqamaAfter, cfg.reading.iqamaAfter)));
     }
+    /* Версия 3: в декабре и январе «Читается в мечети» — 07:00, как в печатном
+       расписании мечетей Тюмени. Включаем у всех, кто сохранил настройки раньше. */
+    if (!(num(raw.version, 1) >= 3)) cfg.reading.winterPrint = true;
     if (raw.tyumen && typeof raw.tyumen === 'object') {
       cfg.tyumen.useData = bool(raw.tyumen.useData, cfg.tyumen.useData);
       cfg.tyumen.zuhr = raw.tyumen.zuhr === 'zenith4' ? 'zenith4' : 'fixed';

@@ -302,6 +302,7 @@
   bindCheck('rShow', function (x, v) { x.reading.show = v; });
   bindCheck('rByRead', function (x, v) { x.reading.fajrByRead = v; });
   bindCheck('rRamadan', function (x, v) { x.reading.hideInRamadan = v; });
+  bindCheck('rWinter', function (x, v) { x.reading.winterPrint = v; });
   $('rMode').addEventListener('change', function (e) { var v = e.target.value; edit(function (x) { x.reading.mode = v; }); });
   $('rN').addEventListener('change', function (e) { var v = Math.max(1, Math.min(240, Math.round(num(e.target.value, 90)))); edit(function (x) { x.reading.nmins = v; }); });
   $('rFixed').addEventListener('change', function (e) { var v = e.target.value; if (v) edit(function (x) { x.reading.fixed = v; }); });
@@ -359,6 +360,8 @@
     $('rByRead').checked = c.reading.fajrByRead;
     $('rIq').value = c.reading.iqamaAfter;
     $('rRamadan').checked = c.reading.hideInRamadan;
+    $('rWinter').checked = c.reading.winterPrint;
+    $('rWinterBox').hidden = c.location.cityId !== 'tyumen';
     $('dHijri').checked = c.display.showHijri;
     $('dSunrise').checked = c.display.showSunrise !== false;
     $('dZenith').checked = c.display.showZenith !== false;
